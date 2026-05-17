@@ -1,0 +1,68 @@
+# ── Secrets ────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# ── User data (chat history, captures, workspaces, etc.) ───
+data/
+lcgp/data/llm_cache/
+lcgp/data/calibration/
+captures/
+
+# ── Python ─────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ── Node / Next.js ─────────────────────────────────────────
+node_modules/
+.next/
+out/
+build/
+dist/
+.turbo/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# ── ML weights ─────────────────────────────────────────────
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.safetensors
+Fast-FoundationStereoPose/weights/
+
+# ── macOS / OS junk ────────────────────────────────────────
+.DS_Store
+.AppleDouble
+Thumbs.db
+
+# ── Editor ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Build artifacts / logs ─────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Personal stray files ───────────────────────────────────
+DepthCamera_*.json
+DepthCapture_*.png
+RenderOption_*.json
+image.png

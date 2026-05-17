@@ -1,0 +1,31 @@
+Help me implement a web-based app and python backend for prompting an LLM for controlling a robot. This is based on the ideas presented in these papers:
+https://arxiv.org/abs/2310.11604
+https://code-as-policies.github.io/
+This is a significant undertaking and should involve a large codebase change. Make sure to plan before implementing everything.
+The frontend should be based on nextjs (create a new folder lcgp-app) whereas the backend should be in the lcgp folder, creating files and folders for the server
+
+Frontend requirements:
+The frontend design should be sleek, modern, and have a dark mode theme. You have creative control over the design. It should be a polished production app: dividers should be draggable,  layout is well thought out, elegant icons are incorporated, etc. Settings, chats, and memories should be persisted in a file automatically. The file format should be elegant. Organize the code properly, avoid repeating yourself, etc.
+The app should consist of three tabs: Chat, Prompting, and Calibration. 
+Chat is the main interface for talking to the LLM. The left hand side is for monitoring. It has several tabs. The first tab shows a stream from the stereo camera (use left side only). New tabs pop up when the user clicks in media in the chat. Those can be closed. Media types include 3D point clouds as well as 2d Images. The right hand side is the chat interface. It contains the textbox for the user enter a requests, a button for submit/ abort, etc. The text output of the LLM should be streamed in real time. The contents should be rich (markdown). Tool calls are folded by default. It should also support inline images via Markdown (make sure the paths make sense). Multiple conversations should be supported, with the ability to fork a conversion. The conversations should be persisted. (When the user messages when the interpreter has been destroyed due to forking or fresh start up, insert into the user message that this has occurred.). 
+Prompting is for changing LLM parameters (it should support GPT5.4 and Claude 4.6, thinking amount, etc.) and adding memories . Memories are entries added in the system prompt that tell the LLM how to do a certain tasks, general strategies etc. The left hand side of the page is the chat settings and the right hand side is for editing memories. It should have a list on the left with CRUD operations and a full featured (monaco) editor on the right. It should also be possible to edit the main system prompt here (with an option to reset to default).
+Calibration is for calling the calibration routines (camera, collect, detect, fit). It spawns the python process and has an interactive terminal in the tab (i.e. input() should work). If I change the tab and go back the terminal should persist. Modify the routines to save images and point clouds into files so that it doesn’t open windows. Also make the command line parameters inputs (with defaults, like Select the type of transform rigid or affine [rigid]:). You should be able to open file links to view images / point clouds similarly to the chat interface. Structure it so that the list of routines is on the left (with buttons to run/abort), the media view is top right, and the terminal window is bottom right. Add another routine for testing the stereo that just takes an image and returns the point cloud.
+Backend requirements:
+The primary tool the LLM has access to is a python interpreter. Make sure that the interpreter session is shared throughout a chat session. Ensure that the right conda enviroment is activated (ffs). 
+Serve the camera stream in an efficient way that also allows capturing full-res images.
+Prefer asyncio over spawning separate threads or processes, but do it if it’s necessary because it’s performance limited etc.
+
+
+Prompting the LLM:
+The main system prompt should include several sections:
+General description: Explain the goal of the LLM (i.e. to control a robot using code), etc.
+Environment description: Give details about the SO101, giving specs, physical description, etc. Note the geometry of the gripper (one side, the one that doesn’t open, is the one that inverse kinematics solves for, etc.) A photo of the setup is available in the app-requirements directory
+Tool description:
+Describe how the LLM should use the python interpreter tool. Also give it tools to read and write to files. When reading an image it should be inserted into the LLM properly. Each chat spawns a separate workspace (folder) for loading and saving files and for the LLM to work in. Make sure that paths are resolved properly and the necessary libraries and inserted into the path correctly. Make sure it knows that the LLM session persists.
+Python library description:
+Give a description of how the lcgp library should be used. Essentially all the context required to write pipeline_test.py should be available. Give examples of how to use it.
+Have a flag for LLM mode that causes the library to save debug images and point clouds into the LLM’s workspace. It should also cause calls to those functions to print out links like <path/to/image.png> that can be clicked on and viewed in the media viewer in the chat tab.
+Make sure that the LLM actually knows how to import the library.
+Whenever the user submits a prompt, it should also take a picture from the camera and send it in the prompt. This is a inline image within the chat window. 
+
+Note: all camera streams/images are the rotated rectified left images from the stereo camera. The code should support adding more cameras in the future.
